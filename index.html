@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno ❤️ Marielle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#13060d,#3b0a1d,#6d1332);
+overflow-x:hidden;
+color:white;
+}
+
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+.tela-inicial{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.titulo{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.subtitulo{
+font-size:1.2rem;
+margin-bottom:40px;
+}
+
+.botao{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:1.2rem;
+cursor:pointer;
+background:#ff4f87;
+color:white;
+transition:.3s;
+}
+
+.botao:hover{
+transform:scale(1.05);
+}
+
+.conteudo{
+display:none;
+padding:40px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.contador{
+font-size:1.4rem;
+text-align:center;
+margin:30px 0;
+}
+
+.mensagem{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+line-height:1.8;
+margin-bottom:40px;
+}
+
+.carousel{
+width:100%;
+max-width:900px;
+height:700px;
+margin:auto;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 0 30px rgba(255,255,255,.15);
+}
+
+.carousel img{
+width:100%;
+height:100%;
+object-fit:contain;
+display:none;
+}
+
+.carousel img.active{
+display:block;
+animation:fade 1s;
+}
+
+.carousel{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(8px);
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.final{
+text-align:center;
+padding:60px 0;
+font-size:2rem;
+font-family:'Great Vibes',cursive;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="tela-inicial" id="inicio">
+
+<h1 class="titulo">Bruno ❤️ Marielle</h1>
+
+<p class="subtitulo">
+Uma pequena surpresa para a mulher que faz meus dias mais felizes.
+</p>
+
+<button class="botao" onclick="abrirSite()">
+Abrir ❤️
+</button>
+
+</div>
+
+<div class="conteudo" id="conteudo">
+
+<h1 class="titulo">Feliz Dia dos Namorados ❤️</h1>
+
+<div id="contador" class="contador"></div>
+
+<div class="mensagem">
+
+<p>
+Meu amor,
+</p>
+
+<br>
+
+<p>
+Obrigado por todos os momentos ao seu lado e por me aturar por tanto tempo ❤️
+</p>
+
+<br>
+
+<p>
+Cada dia com você é especial. Obrigado pelas risadas, pelo carinho, pelas conversas e por tornar minha vida muito melhor.
+</p>
+
+<br>
+
+<p>
+Você é uma das pessoas mais importantes da minha vida e sou muito feliz por ter você comigo nessa caminhada.
+</p>
+
+<br>
+
+<p>
+Te amo muito...
+</p>
+
+<br>
+
+<p>
+✨ Absolutely ❤️ ✨
+</p>
+
+</div>
+
+<div class="carousel">
+
+<img src="foto1.jpg" class="active">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+
+</div>
+
+<div class="final">
+
+Bruno ❤️ Marielle
+
+<br><br>
+
+06/09/2025 ♾️
+
+<br><br>
+
+Para Sempre.
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function abrirSite(){
+
+document.getElementById("inicio").style.display="none";
+document.getElementById("conteudo").style.display="block";
+
+document.getElementById("musica").play();
+
+}
+
+function atualizarContador(){
+
+const inicio = new Date("2025-09-06T00:00:00");
+const agora = new Date();
+
+let diff = agora - inicio;
+
+let dias = Math.floor(diff/1000/60/60/24);
+
+let horas = Math.floor(diff/1000/60/60)%24;
+
+let minutos = Math.floor(diff/1000/60)%60;
+
+let segundos = Math.floor(diff/1000)%60;
+
+document.getElementById("contador").innerHTML =
+`❤️ ${dias} dias, ${horas} horas, ${minutos} minutos e ${segundos} segundos juntos ❤️`;
+
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+let slide=0;
+
+const fotos=document.querySelectorAll(".carousel img");
+
+setInterval(()=>{
+
+fotos[slide].classList.remove("active");
+
+slide=(slide+1)%fotos.length;
+
+fotos[slide].classList.add("active");
+
+},4000);
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const particles=[];
+
+for(let i=0;i<120;i++){
+
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+d:Math.random()*2
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="rgba(255,255,255,0.6)";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=p.d;
+
+if(p.y>canvas.height){
+p.y=0;
+}
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
